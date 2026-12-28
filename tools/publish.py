@@ -17,6 +17,8 @@ from urllib.parse import urlsplit, unquote
 import zipfile
 
 INDEX = "groundcrew-mods.json"
+INDEX_V2 = "groundcrew-mods-v2.json"
+BIDI = re.compile(r"[\u061c\u200e\u200f\u202a-\u202e\u2066-\u2069]")
 PRODUCT = "OpenWT-GroundCrew-Mods"
 MAX_FILE = 134217728
 MAX_INDEX = 262144
@@ -76,23 +78,27 @@ def repository(value):
     return value
 
 
-def mirror_url(value):
-    value = text(value, "网盘 URL", 2048)
+def public_url(value, label):
+    value = text(value, label, 2048)
+    decoded = unquote(value)
+    if label == "authorUrl":
+        require(not BIDI.search(decoded) and "\\" not in decoded,
+                "authorUrl 不能含双向控制字符或反斜杠")
     require(not any(c.isspace() or c == "\\" for c in value)
-            and not any(unicodedata.category(c) == "Cc" for c in unquote(value)),
-            "网盘地址含空白、反斜线或控制字符")
+            and not any(unicodedata.category(c) == "Cc" for c in decoded),
+            f"{label} 含空白、反斜线或控制字符")
     parts = urlsplit(value)
     require(parts.scheme == "https" and parts.hostname and parts.port in (None, 443)
             and not any(c in parts.netloc for c in "@%[]")
             and not parts.netloc.endswith(":"),
-            "网盘地址只允许 HTTPS 公共域名和默认 443 端口，不得含凭据或 IP")
+            f"{label} 只允许 HTTPS 公共域名和默认 443 端口，不得含凭据或 IP")
     host = parts.hostname.encode("idna").decode("ascii").lower().removesuffix(".")
     try:
         ipaddress.ip_address(host)
     except ValueError:
         pass
     else:
-        raise ValueError("网盘地址不能使用 IP")
+        raise ValueError(f"{label} 不能使用 IP")
     labels = host.split(".")
     require(len(labels) >= 2 and len(host) <= 253
             and all(re.fullmatch(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?", p) for p in labels)
@@ -100,7 +106,7 @@ def mirror_url(value):
             and labels[-1] not in ("localhost", "local", "internal", "lan", "home", "localdomain",
                                    "test", "example", "invalid", "onion")
             and not host.endswith(".home.arpa") and not host.startswith("localhost."),
-            "网盘地址必须使用公共 DNS 域名")
+            f"{label} 必须使用公共 DNS 域名")
     return value
 
 
@@ -115,7 +121,7 @@ def metadata(plan, manifest):
     for item in mirrors:
         fields(item, ("provider", "url"))
         links.append(dict(provider=text(item["provider"], "网盘名", 40).strip(),
-                          url=mirror_url(item["url"])))
+                          url=public_url(item["url"], "网盘地址")))
     mod_id = manifest.get("id")
     version = manifest.get("version")
     require(type(manifest.get("apiVersion")) is int and manifest["apiVersion"] == 2,
@@ -201,7 +207,7 @@ def validate_pair(mod, adapter, row):
 
 
 def collect(base, item, dest, ids):
-    fields(item, ("zip", "author", "buildId"), ("adapter", "tags", "mirrors", "name", "description"))
+    fields(item, ("zip", "author", "buildId"), ("adapter", "tags", "mirrors", "name", "description", "authorUrl"))
     temp = dest / ".incoming"
     size, checksum = copy_input(base, item["zip"], temp)
     manifest = document(inspect_zip(temp, ("mod.json",))["mod.json"])
@@ -223,6 +229,13 @@ def collect(base, item, dest, ids):
     return row
 
 
+def write_index(path, schema, repo, rows):
+    raw = json.dumps(dict(schema=schema, product=PRODUCT, repository=repo, mods=rows),
+                     ensure_ascii=False, separators=(",", ":"), allow_nan=False).encode("utf-8")
+    require(len(raw) <= MAX_INDEX, f"{path.name} 超过 256 KiB")
+    path.write_bytes(raw)
+
+
 def publish(plan, out):
     require(not os.path.lexists(out), "--out 必须是尚不存在的新目录")
     spec = document(plan.read_bytes())
@@ -233,16 +246,21 @@ def publish(plan, out):
     out.parent.mkdir(parents=True, exist_ok=True)
     work = Path(tempfile.mkdtemp(prefix=".groundcrew-", dir=out.parent))
     try:
-        rows, ids = [], set()
+        rows, ids, profiles = [], set(), {}
         for n, item in enumerate(mods, 1):
             try:
-                rows.append(collect(plan.parent, item, work, ids))
+                row = collect(plan.parent, item, work, ids)
+                if "authorUrl" in item:
+                    profiles[row["id"]] = public_url(item["authorUrl"], "authorUrl")
+                rows.append(row)
             except (OSError, ValueError, RuntimeError, zipfile.BadZipFile, EOFError) as exc:
                 raise ValueError(f"第 {n} 个 Mod 校验失败：{exc}") from exc
-        raw = json.dumps(dict(schema=1, product=PRODUCT, repository=repo, mods=rows),
-                         ensure_ascii=False, separators=(",", ":"), allow_nan=False).encode("utf-8")
-        require(len(raw) <= MAX_INDEX, "生成的目录超过 256 KiB")
-        (work / INDEX).write_bytes(raw)
+        # Keep v1 rows untouched. V2 references the same files in this snapshot.
+        write_index(work / INDEX, 1, repo, rows)
+        if profiles:
+            extended = [dict(row, authorUrl=profiles[row["id"]]) if row["id"] in profiles
+                        else row for row in rows]
+            write_index(work / INDEX_V2, 2, repo, extended)
         require(not os.path.lexists(out), "目标目录已存在")
         work.rename(out)
     finally:
@@ -261,7 +279,8 @@ def main():
     except Exception as exc:
         print(f"生成失败：{exc}", file=sys.stderr)
         return 1
-    print(f"已生成 {count} 个 Mod、{packages} 个 ZIP 和 {INDEX}。未上传或签名。")
+    indexes = INDEX + (f"、{INDEX_V2}" if (args.out / INDEX_V2).is_file() else "")
+    print(f"已生成 {count} 个 Mod、{packages} 个 ZIP 和 {indexes}。未上传或签名。")
     return 0
 
 

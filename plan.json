@@ -4,8 +4,8 @@
     {
       "zip": "packages/wop.fc.zip",
       "adapter": "packages/wop.fc.adapter.zip",
-      "name": "陆战 AI · 仿玩家向火控调优",
-      "author": "cnlaosiji",
+      "name": "松山猫 · 陆战 AI 火控调优",
+      "author": "松山猫",
       "buildId": "2.63.0.32-9501ac2dfa2269b3",
       "description": "适用于 OpenWT 1.0.2。调整陆战 AI 的观察、遮挡判断和行进间射击。主包和同版火控适配包须配套，单独导入主包不能完整启用。",
       "tags": [
@@ -13,7 +13,8 @@
         "AI",
         "火控"
       ],
-      "mirrors": []
+      "mirrors": [],
+      "authorUrl": "https://space.bilibili.com/45818767"
     }
   ]
 }
