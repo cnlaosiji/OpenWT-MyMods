@@ -1,0 +1,9 @@
+packages/
+dist/
+__pycache__/
+*.zip
+*.pem
+*.key
+*.sig
+*.log
+.env
