@@ -1,0 +1,12 @@
+{
+  "files": {
+    "delivery/wop.fc.zip": "fd0fd18513b7b9f9c0fdafe3b3017b6c3e2263237e3ba4eaa164a76b826c4bf5",
+    "delivery/wop.fc.adapter.zip": "76e7c4f63520310bb0198846a33050d00d1890e6ac00135f0b7a94a613d705b5",
+    "delivery/roster.delta.json": "dbc4f155562e36337a48c7a69b0402c1144e9f5394e33008fde46a94519ba854",
+    "delivery/artifacts.json": "af85abbc4d24b81a97613a5c1f49e407dfe3ef9927d38ffe49c5b968c521857d",
+    "pair/bridge.py": "2e63cf7f23325280eb144626ca4817ffbb91534a7623c34bc266169c7a2c7fa1",
+    "pair/pins.json": "ed3dfd591b7e7631e18cc1b0bfa1acb8f961172a7aaee1f25effa0fb5b2e1c34"
+  },
+  "helper": "b1b4b6ac5a80320feeb7c127b21e8005bf8268922b1d9e949acd93bf7004b81c",
+  "roster": "f08eff1a1b8804887261de7a55c353de0e4e9ceb94e2750df4ba2f109a57d223"
+}

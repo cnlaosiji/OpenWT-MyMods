@@ -1,0 +1,69 @@
+{
+  "buildId": "2.63.0.32-9501ac2dfa2269b3",
+  "version": "2.1.3",
+  "stock": {
+    "client/game.vromfs.bin": "01f8e668ee2fbb7b74bd746258d11b0556f5c20545886fadb7d9792367a1636f",
+    "client/gui.vromfs.bin": "166354f8b728f57276c1d8fcaff724dcdf20e7755144bf725b7a389525141522",
+    "features/hangar/scripts/offline/aidirector.nut": "7c62c7f32ce056f8b5ed27a2e5ae3f7c3719ad4674a4779e5c13a25d60d2643b",
+    "core/ecs_scripts.py": "ac51b9500ad262a6acd77d2cde21c11b8e1cd1ca1933619e6527ba18971d0cee",
+    "core/mode_gui.py": "b08211c381990bdbcfdb564cf58ad293972eee93db8de80b695f01dae5c04a0f",
+    "core/sdk_extensions.py": "8fe267d3ba32297e01690ea8f8ba7f438ac6cda87deccb73a9e0d9df04f52886",
+    "backend/mod_manager.py": "b47470be3ee67bcfca2c9ba265682f9bdcc9c0e4c42b2d59dad14810c22d6ec2",
+    "backend/mod_loader.py": "8342e2fb82bf80a127188c1f6e820e5b5a526ed15ca8a03eae3fa7db13bc2cd2",
+    "backend/mod_transaction.py": "aea61a3f635ee564e0700b0631123e1a1f4b914afb97e0e0e2f1a14d4998cd61",
+    "tools/wtvromfs.py": "b8096903fadd4e850fb9a8c928663c8df5ef12e82cc170665366103758cf8b5f"
+  },
+  "artifacts": {
+    "wop.fc.zip": "fd0fd18513b7b9f9c0fdafe3b3017b6c3e2263237e3ba4eaa164a76b826c4bf5",
+    "wop.fc.adapter.zip": "76e7c4f63520310bb0198846a33050d00d1890e6ac00135f0b7a94a613d705b5"
+  },
+  "helper": "b1b4b6ac5a80320feeb7c127b21e8005bf8268922b1d9e949acd93bf7004b81c",
+  "composer": "a451e0dda1d6225e5c550f8f7ef98f7466305c060be04b7f841b02788588917d",
+  "legacy": {
+    "composer": "85f16c8e390af51a16a2bc26e6b386306b1603c22098a1cdac5c4b4823fd80e0",
+    "helper": "acf6e07dba9c612f4df83448780b7128dcdd99f531e49ca4b58a5dec95d1c03d",
+    "package": "cebda3f752402a6fc27e11a47e88c26f5f9fbd5f2c787002c76d84f0ec82adb5"
+  },
+  "prior": {
+    "version": "1.3.1",
+    "composer": "a451e0dda1d6225e5c550f8f7ef98f7466305c060be04b7f841b02788588917d",
+    "helper": "e1345d6cfc879958f4765ccd5f51098c609b859e16d7fd4093c3db627816d5c9",
+    "package": "74cf5b388e58a5cde1ec262d556e5e01f45dff297f88e0b02d9a9759eecf62fb"
+  },
+  "prior140": {
+    "version": "1.4.0",
+    "composer": "a451e0dda1d6225e5c550f8f7ef98f7466305c060be04b7f841b02788588917d",
+    "helper": "a5b0df56dfdb075d7ce44e02105cb09e78f801cdcdbc3fafaa6dacd28001c16a",
+    "package": "73f3c7ed3b2b420b137dbcca95ae6f3056d15afd1dc88bba0d7e80094e174511"
+  },
+  "prior200": {
+    "version": "2.0.0",
+    "composer": "a451e0dda1d6225e5c550f8f7ef98f7466305c060be04b7f841b02788588917d",
+    "helper": "34ab3d8f47fad12dc3d9cf1f9399d2c959682889d0351b3abd66a9a3a00d0276",
+    "package": "bf9c22457863a3977fdb5a4b0e97b2ede51c5039493274082653fafc91af6301"
+  },
+  "prior201": {
+    "version": "2.0.1",
+    "composer": "a451e0dda1d6225e5c550f8f7ef98f7466305c060be04b7f841b02788588917d",
+    "helper": "206f72b6707ef3c1e1cf552fbd68a0b34c3d0cc898850d2c56e03fb751c3913e",
+    "package": "1c07871e1b52518c4610bee77d8e5b64f0068a1266b30314c48cac3aad415f32"
+  },
+  "prior210": {
+    "version": "2.1.0",
+    "composer": "a451e0dda1d6225e5c550f8f7ef98f7466305c060be04b7f841b02788588917d",
+    "helper": "3a95623a2bc862f0e86a8491357b9b292c65daf216fd18d6ff2497aceca63d03",
+    "package": "4fa02a2f4cf9b773e53d10cf496534d8f38514fffdac7997ee4d1c5c4cff36a3"
+  },
+  "prior211": {
+    "version": "2.1.1",
+    "composer": "a451e0dda1d6225e5c550f8f7ef98f7466305c060be04b7f841b02788588917d",
+    "helper": "8785ca0200107a44fe211ae8ca3fc41c0eb51539be6c55da853b780335fa2230",
+    "package": "f0e61b306a6d64bfe4ae070dbd3b5ce76811664d374535d27feb4494fbaa4d71"
+  },
+  "prior212": {
+    "version": "2.1.2",
+    "composer": "a451e0dda1d6225e5c550f8f7ef98f7466305c060be04b7f841b02788588917d",
+    "helper": "f233017bfc4205101d1c790e78dc6b2e1a56c2157e8a367db0cec6813bbd8d10",
+    "package": "3bd06453489542d8c737ffbe7f17129385fac97a0f2e7cc5df028f0558e4d6b3"
+  }
+}

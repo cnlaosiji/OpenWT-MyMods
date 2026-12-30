@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "kind": "groundcrew.session-adapter",
+  "id": "wop.fc",
+  "version": "2.1.3",
+  "buildId": "2.63.0.32-9501ac2dfa2269b3",
+  "modSha256": "fd0fd18513b7b9f9c0fdafe3b3017b6c3e2263237e3ba4eaa164a76b826c4bf5",
+  "policySha256": "a0ce4d97a9f99846cbfddfce89b43225c090d1414cc72dc404607c308c5b2d6d",
+  "payload": "session-patches.json",
+  "payloadSha256": "47bfde95af7f236e613a4dc55ad20f55f94d3289f401cca22fbafc8e7e37edcf",
+  "upstreamComposer": "6e36c25755b55ef47067e15cefccd2f7d8ed079fc2fc89fc3bac972f577b5595",
+  "composerSha256": "a451e0dda1d6225e5c550f8f7ef98f7466305c060be04b7f841b02788588917d",
+  "helperSha256": "b1b4b6ac5a80320feeb7c127b21e8005bf8268922b1d9e949acd93bf7004b81c"
+}

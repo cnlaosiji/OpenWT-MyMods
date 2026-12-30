@@ -1,0 +1,964 @@
+{
+  "version": "2.1.3",
+  "policy": {
+    "path": "game/es/mod_wop_fc_policy_common.das",
+    "sha256": "a0ce4d97a9f99846cbfddfce89b43225c090d1414cc72dc404607c308c5b2d6d"
+  },
+  "game": {
+    "game/es/aimod_ground_runtime.das": {
+      "before": "6437a373f2d447b240d51f65d873f3583449f8e3b29cfa6b39ea937510a51ce6",
+      "after": "df80fc30ad90b0a42b9a056778e51a12b70184225075ca6843cff21fd2814f10",
+      "edits": [
+        [
+          970,
+          970,
+          "require MPlayer\nrequire daslib/strings_convert\nrequire %appGame.es.mod_wop_command_policy_common\n"
+        ],
+        [
+          1104,
+          1104,
+          "require %appGame.es.mod_wop_fc_policy_common\n"
+        ],
+        [
+          3141,
+          3141,
+          "  trees : bool = false\n"
+        ],
+        [
+          4250,
+          4250,
+          {
+            "source": [
+              "game/aimod_ground_runtime-4250.das.inc"
+            ]
+          }
+        ],
+        [
+          4273,
+          4273,
+          "  gc045Pressure : float = -100.0\n  wcLife : WcLife = WcLife()\n"
+        ],
+        [
+          6543,
+          6543,
+          {
+            "source": [
+              "game/aimod_ground_runtime-6543.das.inc"
+            ]
+          }
+        ],
+        [
+          37276,
+          37276,
+          "  wc046_reset(slot)\n"
+        ],
+        [
+          61385,
+          61389,
+          "let wopTrees = (mod_wop_fc_options(observer) & 4) != 0\n  if (cached.trees == wopTrees && "
+        ],
+        [
+          61668,
+          61699,
+          " && (!wopTrees || !mod_wop_fc_blocked(eye, point))\n  cached = AimodPerceptionLos(trees = wopTrees, "
+        ],
+        [
+          86647,
+          86647,
+          "; wcSector : float3 = float3(0.0)"
+        ],
+        [
+          86992,
+          86994,
+          "let alongRoute = wcSector!=float3(0.0)\n  if !alongRoute &&"
+        ],
+        [
+          87241,
+          87241,
+          "alongRoute && !"
+        ],
+        [
+          87387,
+          87387,
+          "alongRoute && !"
+        ],
+        [
+          87909,
+          87909,
+          "alongRoute && !"
+        ],
+        [
+          88226,
+          88226,
+          "alongRoute\n    blendedDir = wcSector\n  elif "
+        ],
+        [
+          89824,
+          89824,
+          " || alongRoute"
+        ],
+        [
+          106134,
+          106134,
+          "  wc_dead(eid,evt.killer_eid,victimTeam,now)\n"
+        ],
+        [
+          132639,
+          132639,
+          {
+            "source": [
+              "game/director.das.inc"
+            ]
+          }
+        ],
+        [
+          132888,
+          132888,
+          "    if wc_running && wc_sides[team] != 0\n      continue\n"
+        ],
+        [
+          136095,
+          136095,
+          "  wc_bind(float(get_app().usefulTotalTime),act.curTime)\n  wc_reset_net()\n"
+        ],
+        [
+          143247,
+          143247,
+          "  if wc_epoch != 0u\n    wc_note(now)\n    wc_direct(now,curOwners)\n    wc_dispatch_pings(now,curOwners)\n"
+        ],
+        [
+          146227,
+          146227,
+          {
+            "source": [
+              "game/aimod_ground_runtime-146227.das.inc"
+            ]
+          }
+        ],
+        [
+          147368,
+          147368,
+          "  if (mod_wop_fc_options(eid) & 128)!=0\n    return\n"
+        ],
+        [
+          148578,
+          148615,
+          "wc046_blocked(slot,eid,attackerEid,eye,targetEye,now"
+        ],
+        [
+          149114,
+          149114,
+          "      return\n    if !isAntiAir && (mod_wop_fc_options(eid) & 124) != 0\n      set_unit_attack_type(unit, \"hold_fire\")\n"
+        ],
+        [
+          154381,
+          154381,
+          "  wc_watch_shot(evt.offender_eid,evt.pos,now)\n"
+        ],
+        [
+          156345,
+          156345,
+          "                     openwt_ai__antiAir : bool = false;\n\n"
+        ],
+        [
+          157108,
+          157108,
+          "      if !openwt_ai__antiAir && bSlot>=0 && (mod_wop_fc_options(eid) & 128)!=0\n        if !fightingCloser\n          if wc046_hidden(bSlot,eid,evt.offender_eid,unit__ref.unit,shooterUnit,now)\n            return\n          g_aimod_states[bSlot].lastDamageAt = now\n          g_aimod_states[bSlot].lastDamageAttackerPos = shooterUnit.pos\n          openwt_ai__think = 0.0\n        return\n"
+        ],
+        [
+          172564,
+          172564,
+          {
+            "source": [
+              "game/aimod_ground_runtime-172564.das.inc"
+            ]
+          }
+        ],
+        [
+          172947,
+          173949,
+          "var report = p\n  return wop_cap_contacts(ctx.slot,team,now,ctx.myPos,p,120.0,report)>0"
+        ],
+        [
+          178219,
+          179514,
+          "var report = curCapPos\n    enemyNearCap = wop_cap_contacts(slot,ctx.myEffTeam,now,ctx.myPos,curCapPos,capHoldR,report)>0"
+        ],
+        [
+          183295,
+          184184,
+          ""
+        ],
+        [
+          184726,
+          184773,
+          "var capReport = capCenter\n  if wop_cap_contacts(ctx.slot,ctx.myEffTeam,ctx.now,ctx.myPos,capCenter,capR+15.0,capReport)>0\n    return false"
+        ],
+        [
+          184967,
+          184967,
+          "    if sEff != ctx.myEffTeam\n      continue\n"
+        ],
+        [
+          185012,
+          185122,
+          ""
+        ],
+        [
+          223045,
+          223045,
+          {
+            "source": [
+              "game/m56.das.inc"
+            ]
+          }
+        ],
+        [
+          229745,
+          229745,
+          {
+            "source": [
+              "game/aimod_ground_runtime-229745.das.inc"
+            ]
+          }
+        ],
+        [
+          231929,
+          231929,
+          "  if wc_epoch != 0u\n    let wcRidge = wc210_crest(unit,ctx,caps,targetEid,navTargetVisible,outRouteThink,outRouteWaypoint)\n    if wcRidge > 0\n      ctx.pidClearCombat = false\n      return wcRidge == 2\n    let wcMove = wc_duel(unit,ctx,caps,targetEid,navTargetVisible,outRouteThink,outRouteWaypoint)\n    if wcMove > 0\n      ctx.pidClearCombat = false\n      return wcMove == 2\n"
+        ],
+        [
+          232189,
+          232189,
+          {
+            "source": [
+              "game/aimod_ground_runtime-232189.das.inc"
+            ]
+          }
+        ],
+        [
+          232943,
+          232975,
+          "var facing = wf_face(ctx,toTgtXZ)\n      let wcAngled = wc_stance(ctx,caps,targetEid,toTgtXZ,facing"
+        ],
+        [
+          233175,
+          233232,
+          "wcAngled ? dot(ctx.myFwd,facing)>0.994 : (discipline ? dot(ctx.myFwd,facing)>0.973 : frontCos>=0.64)"
+        ],
+        [
+          233735,
+          233735,
+          "        if wcAngled\n          wc_stats.stances++\n"
+        ],
+        [
+          249544,
+          249544,
+          {
+            "source": [
+              "game/aimod_ground_runtime-249544.das.inc"
+            ]
+          }
+        ],
+        [
+          251091,
+          251135,
+          "var report = capCenter\n    enemyNearCapCount = wop_cap_contacts(slot,ctx.myEffTeam,now,ctx.myPos,capCenter,220.0,report"
+        ],
+        [
+          251185,
+          252485,
+          "assume friendly = g_aimod_snap[sIdx]\n      if friendly.eid!=ctx.eid && friendly.isGround && friendly.effTeam==ctx.myEffTeam && aimod_xz_dist_sq(friendly.pos,capCenter)<=48400.0\n        allySupport"
+        ],
+        [
+          254597,
+          254732,
+          {
+            "source": [
+              "game/aimod_ground_runtime-254597.das.inc"
+            ]
+          }
+        ],
+        [
+          302221,
+          302221,
+          {
+            "source": [
+              "game/navigation.das.inc"
+            ]
+          }
+        ],
+        [
+          302703,
+          302703,
+          "  if !spawnGate && extNmb && wc_epoch != 0u\n    var wcVia = ctx.destination\n    if wc_choose_road(unit,ctx,wcVia)\n      if g_udk_via_valid[slot]\n        aimod_clear_via(slot)\n      return wcVia\n"
+        ],
+        [
+          383261,
+          383279,
+          "wcTinyApproach = (wc_commanded(slot,now) && g_aimod_states[slot].wcLife.duty==WC_CAPTURE &&\n    caps.valid[ctx.curGoal] && caps.owner[ctx.curGoal]!=ctx.myEffTeam && caps.radius[ctx.curGoal]<=16.0 &&\n    !caps.insideZone && ctx.remaining>0.8)\n  let mayHoldAtArrival = !wcTinyApproach &&"
+        ],
+        [
+          383510,
+          383510,
+          "!wc_commanded(slot,now) && "
+        ],
+        [
+          383791,
+          383791,
+          "!wc_commanded(slot,now) && "
+        ],
+        [
+          386952,
+          386952,
+          {
+            "source": [
+              "game/survival.das.inc"
+            ]
+          }
+        ],
+        [
+          390134,
+          390136,
+          {
+            "source": [
+              "game/aimod_ground_runtime-390134.das.inc"
+            ]
+          }
+        ],
+        [
+          390487,
+          390487,
+          "wcHasOrder && !"
+        ],
+        [
+          394192,
+          394192,
+          "  if wc_epoch != 0u && !mobilityOk\n    wc_observe(g_aimod_states[slot].wcLife,wc_epoch,now,true)\n"
+        ],
+        [
+          399078,
+          399078,
+          {
+            "source": [
+              "game/aimod_ground_runtime-399078.das.inc"
+            ]
+          }
+        ],
+        [
+          437898,
+          437898,
+          "  if state.role!=AIMOD_ROLE_SPAA && wc046_hidden(slot,unit.eid,targetId,unit,target,float(get_app().usefulTotalTime))\n    set_unit_attack_type(unit,\"dont_aim\")\n    return\n"
+        ],
+        [
+          442410,
+          442410,
+          {
+            "source": [
+              "game/optics.das.inc"
+            ]
+          }
+        ],
+        [
+          448710,
+          448721,
+          "wopFlags = mod_wop_fc_options(eid)\n  let canLookUp = (wopFlags & 1) == 0 &&"
+        ],
+        [
+          449581,
+          449581,
+          "  let wopHuman = !openwt_ai__antiAir && !omniscient && (wopFlags & 128)!=0\n  var wopBest = WopCandidate()\n  let wopEye = float3(myPos.x,clamp(gunPos.y+0.40,myPos.y+1.35,myPos.y+2.45),myPos.z)\n  if wopHuman\n    wop_observe(slot,eid,myEffTeam,wopFlags,strength,now,safeAware,aimod_xz_length(unit__ref.unit.vel),shotHearing,radioRange,wopEye,hullFwd,turretFwd)\n\n"
+        ],
+        [
+          449749,
+          449749,
+          "wopHuman || "
+        ],
+        [
+          454074,
+          454074,
+          "    if wopHuman && !isAir\n      wop_candidate(slot,eid,otherEid,now,dist,otherSpdXZ,recentShotAge,crewK,vision,wopEye,otherPos,wopFlags,wopBest)\n      continue\n    if !isAir && !openwt_ai__antiAir && !omniscient && (wopFlags & 8192)!=0\n      if mod_wop_fc_leaf(wopEye,targetEye,mod_wop_fc_sensitivity(eid,wopFlags))>=1.0\n        continue\n\n"
+        ],
+        [
+          455750,
+          455787,
+          "(isAir || openwt_ai__antiAir ? rayhit_smoke_occluders(eye,targetEye) : wc046_blocked(slot,eid,otherEid,eye,targetEye,now)"
+        ],
+        [
+          458641,
+          458761,
+          "if wopHuman && wop_identified(slot,eid,now,safeAware,wopFlags,strength,wopBest)\n    targetEid = wopBest.eid\n    bestGroundDist = wopBest.distance\n    closestVisibleGroundDist = wopBest.distance\n    bestGroundClearLos = true\n    bestGroundInfoMask = 1\n    contact.lastVisualTargetEid = targetEid\n    contact.lastVisualTargetAt = now\n    contact.lastVisualTargetPos = wopBest.point\n  if !wopHuman &&"
+        ],
+        [
+          459275,
+          459309,
+          "(openwt_ai__antiAir ? rayhit_smoke_occluders(eye,attEye) : wc046_blocked(slot,eid,openwt_ai__attacker,eye,attEye,now)"
+        ],
+        [
+          459493,
+          459553,
+          "imod_has_high_los(eyeHigh, attHigh) && ((wopFlags & 4) == 0 || !mod_wop_fc_blocked(eyeHigh, attHigh)"
+        ],
+        [
+          459620,
+          459620,
+          "\n  if !wopHuman && !openwt_ai__antiAir && !omniscient && !!targetEid && (wopFlags & 8192)!=0\n    let fallbackTarget = get_unit_by_eid(targetEid)\n    if fallbackTarget!=null && as_gm(fallbackTarget)!=null && mod_wop_fc_leaf(wopEye,fallbackTarget.unitTm * fallbackTarget.boundingBox.center,mod_wop_fc_sensitivity(eid,wopFlags))>=1.0\n      targetEid = INVALID_ENTITY_ID\n      bestGroundClearLos = false\n"
+        ],
+        [
+          463595,
+          463595,
+          "    contact.wopHeld = -1.0\n    contact.wopTarget = INVALID_ENTITY_ID\n"
+        ],
+        [
+          465030,
+          465030,
+          "  if primaryIsGround && bestGroundClearLos && !openwt_ai__antiAir && (bestGroundInfoMask & 1)!=0\n    contact.watch.reportAt = now\n    contact.watch.reportPoint = wopHuman ? wopBest.point : primaryTarget.pos\n    contact.watch.reportTarget = targetEid\n    contact.watch.reportTeam = myEffTeam\n\n"
+        ],
+        [
+          465077,
+          465077,
+          "    if wc_epoch!=0u && primaryIsGround && (bestGroundInfoMask & 1)!=0\n      wc_sighting(slot,eid,targetEid,myEffTeam,now,unit__ref.unit,primaryTarget)\n"
+        ],
+        [
+          469656,
+          469656,
+          {
+            "source": [
+              "game/aimod_ground_runtime-469656.das.inc"
+            ]
+          }
+        ],
+        [
+          471102,
+          471131,
+          "(wopFlags & 2) != 0 || contact.rangefinderState == 1) * max(0.05, 1.0 - 0.65 * wopPenalty"
+        ],
+        [
+          472311,
+          472311,
+          "!wopNativeReady || "
+        ],
+        [
+          474587,
+          474613,
+          ""
+        ],
+        [
+          498159,
+          498159,
+          " || ((mod_wop_fc_options(shooter) & 4) != 0 && mod_wop_fc_blocked(eye, eye + ray * depth))"
+        ],
+        [
+          499258,
+          499258,
+          " || ((mod_wop_fc_options(shooter) & 4) != 0 && mod_wop_fc_blocked(eye, eye + ray * depth))"
+        ],
+        [
+          502870,
+          502870,
+          "  if !openwt_ai__antiAir && fieldSlot>=0 && wc_epoch!=0u\n    let wc046Query = get_unit_by_eid(openwt_ai__target)\n    if wc046Query!=null && wc046Query.isAlive && !wc046Query.isDelayed && wc046_hidden(fieldSlot,eid,openwt_ai__target,unit,wc046Query,float(get_app().usefulTotalTime))\n      return\n"
+        ],
+        [
+          506032,
+          506032,
+          "      g_aimod_states[slot].wopTarget = INVALID_ENTITY_ID\n"
+        ],
+        [
+          506519,
+          506601,
+          {
+            "source": [
+              "game/aimod_ground_runtime-506519.das.inc"
+            ]
+          }
+        ],
+        [
+          506873,
+          506873,
+          "      g_aimod_states[slot].wopTarget = INVALID_ENTITY_ID\n"
+        ],
+        [
+          507368,
+          507418,
+          "let fcFlagsWop = mod_wop_fc_options(eid)\n  let fcTrees = (fcFlagsWop & 4) != 0\n  if (openwt_ai__antiAir || (fcFlagsWop & 1) != 0) && as_gm(targetUnit) == null\n    if !openwt_ai__antiAir\n      set_unit_attack_type(unit__ref.unit, \"dont_aim\")"
+        ],
+        [
+          507436,
+          507436,
+          "      g_aimod_states[slot].wopTarget = INVALID_ENTITY_ID\n"
+        ],
+        [
+          507614,
+          507614,
+          {
+            "source": [
+              "game/aimod_ground_runtime-507614.das.inc"
+            ]
+          }
+        ],
+        [
+          511866,
+          511866,
+          {
+            "source": [
+              "game/aimod_ground_runtime-511866.das.inc"
+            ]
+          }
+        ],
+        [
+          513883,
+          513883,
+          "(!openwt_ai__antiAir && (fcFlagsWop & 2) != 0) || "
+        ],
+        [
+          518475,
+          518475,
+          {
+            "source": [
+              "game/aimod_ground_runtime-518475.das.inc"
+            ]
+          }
+        ],
+        [
+          521073,
+          521073,
+          "    aligned = hasClearShot && realGunErrDeg<=stepOut.fireGateDeg && bot.pid.settledTicks>0\n"
+        ],
+        [
+          521084,
+          521084,
+          {
+            "source": [
+              "game/aimod_ground_runtime-521084.das.inc"
+            ]
+          }
+        ],
+        [
+          522374,
+          522474,
+          {
+            "source": [
+              "game/aimod_ground_runtime-522374.das.inc"
+            ]
+          }
+        ],
+        [
+          525396,
+          525422,
+          ""
+        ],
+        [
+          525991,
+          525991,
+          {
+            "source": [
+              "game/armour.das.inc",
+              "game/duel.das.inc",
+              "game/crest.das.inc",
+              "game/machine-gun.das.inc",
+              "game/team-reports.das.inc"
+            ]
+          }
+        ]
+      ]
+    },
+    "game/es/mod_wop_command_policy_common.das": {
+      "before": null,
+      "after": "6960bf7701fe4909233ca9a2acbe1bcca8c85f98064ddd2911d17ac286467da6",
+      "edits": [
+        [
+          0,
+          0,
+          {
+            "source": [
+              "command/header.das.inc",
+              "command/map-guides.das.inc",
+              "command/planner.das.inc",
+              "command/smoke-mounts.das.inc",
+              "command/handover.das.inc"
+            ]
+          }
+        ]
+      ]
+    },
+    "game/es/unit_spawn_and_route.das": {
+      "before": "b0045e7aafada146efe4bdee2ce1017d93f675524ff0fde8c6a6f0ffe6098b82",
+      "after": "b04d63a405901268cf6eb78c239525705b281efefc967603dfc63108dc4dc329",
+      "edits": [
+        [
+          641,
+          641,
+          "require %appGame.es.mod_wop_fc_policy_common\n"
+        ],
+        [
+          1003,
+          1003,
+          "require %appGame.es.mod_wop_command_policy_common\nrequire Ballistics\nrequire BallisticsProps\nrequire PropsManager\n"
+        ],
+        [
+          5164,
+          5164,
+          {
+            "source": [
+              "game/unit_spawn_and_route-5164.das.inc"
+            ]
+          }
+        ],
+        [
+          113609,
+          113609,
+          {
+            "source": [
+              "game/unit_spawn_and_route-113609.das.inc"
+            ]
+          }
+        ],
+        [
+          115297,
+          115297,
+          "      if as_gm(unit__ref.unit) != null && !openwt_config__antiAir && !unit__ref.unit.isHumanPlayer && (fc_flags & 1) != 0\n        add(blk, \"targetAir\", false)\n"
+        ],
+        [
+          115912,
+          115912,
+          "+mod_wop_fc_config"
+        ],
+        [
+          116055,
+          116055,
+          {
+            "source": [
+              "game/unit_spawn_and_route-116055.das.inc"
+            ]
+          }
+        ],
+        [
+          238127,
+          238129,
+          "? (mod_wop_fc_options(unit.eid) & 1) == 0 :"
+        ],
+        [
+          251207,
+          251207,
+          {
+            "source": [
+              "game/reserve-spaa.das.inc"
+            ]
+          }
+        ],
+        [
+          254643,
+          254643,
+          "if !wc_aa_drive(unit__ref.unit,unit__missionName,task_speed__ordinary,task_speed__gearing.x,act.curTime)\n          "
+        ],
+        [
+          258154,
+          258154,
+          "  let wopNoAir = !openwt_ai__antiAir && (mod_wop_fc_options(unit__ref.unit.eid) & 1) != 0\n"
+        ],
+        [
+          258772,
+          258772,
+          "    if wopNoAir && !mod_wop_fc_can_target(isAir, openwt_ai__antiAir)\n      return\n"
+        ]
+      ]
+    }
+  },
+  "gui": {
+    "gui/offline/settings.tpl": {
+      "before": "e07f2d62939bebfa7d5b80ec2da80fcf2a6ac80a18ac116167f4fdbd9f29f09d",
+      "after": "616a18a955d3177cdf6ffb0ec14c7197440415c4cb3748adf005d4c0f3e453b8",
+      "edits": [
+        [
+          27309,
+          27312,
+          "192"
+        ],
+        [
+          27649,
+          27794,
+          "192pw'; height:t='ph'; margin-left:t='0.01pw'; flow:t='vertical'\n        Button_text { id:t='offline_gai_tab_tuning'; text:t='强度微调"
+        ],
+        [
+          28041,
+          28044,
+          {
+            "source": [
+              "gui/settings-28041.tpl.inc"
+            ]
+          }
+        ],
+        [
+          33994,
+          34093,
+          "越低反应越快。该倍率也作用于拟真火控的瞄准"
+        ],
+        [
+          36773,
+          36788,
+          "全知"
+        ],
+        [
+          36955,
+          37090,
+          "默认，按视野和情报索敌）' } }\n            option { optiontext { text:t='开启（仅噩梦档，仍受射界限制"
+        ],
+        [
+          37121,
+          37121,
+          {
+            "source": [
+              "gui/settings-37121.tpl.inc"
+            ]
+          }
+        ]
+      ]
+    },
+    "scripts/offline/aidirector.nut": {
+      "before": "7c62c7f32ce056f8b5ed27a2e5ae3f7c3719ad4674a4779e5c13a25d60d2643b",
+      "after": "b5e7c2b29dcdeb09906f22a60909b135ace5093baf58db56913d931087bed45b",
+      "edits": [
+        [
+          1043,
+          1043,
+          "let wopFc = require(\"%scripts/offline/wopfc.nut\")\n"
+        ],
+        [
+          40042,
+          40042,
+          "    let prefs = profile.getProfile()?.options.groundAiConfig\n    let selectedSide = prefs?.independentSides == true ? sideKey : \"enemy\"\n    let wopOmni = prefs?[selectedSide].nightmareOmniscient == true && tuning?.nightmareOmniscient != false\n"
+        ],
+        [
+          40968,
+          41005,
+          "wopOmni"
+        ],
+        [
+          41301,
+          41306,
+          "!wopOmni"
+        ],
+        [
+          42092,
+          42147,
+          {
+            "source": [
+              "gui/aidirector-42092.nut.inc"
+            ]
+          }
+        ]
+      ]
+    },
+    "scripts/offline/battle.nut": {
+      "before": "8519d734c1d22c59f7b674a4ca15771855c8da5d88bd88705ee0c739037f8e87",
+      "after": "de108338a1b29bcdd3a0f77d1868c1992491848be245d0269e663efcc5ca5eb4",
+      "edits": [
+        [
+          50273,
+          50273,
+          ", true, \"重查\""
+        ],
+        [
+          50450,
+          50450,
+          ", true, \"退出战斗\""
+        ]
+      ]
+    },
+    "scripts/offline/chat.nut": {
+      "before": "76672eebfbd7d413e76115a3ce4e7aff4a16c7b22bdc480c5772ea832d16d091",
+      "after": "ccbe3ff7d5fd435cb850bf662d20f68601eb5f2f2afdba9c133aae1b97b99865",
+      "edits": [
+        [
+          7318,
+          7318,
+          "  if (id == \"voice_message_request_target\" && active()) {\n    try {\n      require(\"%scripts/offline/tacticalpings.nut\").requestAir()\n    }\n    catch (err) {\n      log($\"WOP_COMMAND air request unavailable {err}\")\n    }\n  }\n"
+        ]
+      ]
+    },
+    "scripts/offline/combat.nut": {
+      "before": "59bae30071fc4c7b974cceba44158202b996cf44bfaa67b55c8d3340e0e98d90",
+      "after": "2513cb7ce89561623885fe58930b79c3c54fa1263dfcdce902740c794892a540",
+      "edits": [
+        [
+          86603,
+          86603,
+          "    if (kind == \"wc_air_request\" || kind == \"wc_player_hint\" || kind == \"wc_contact_hint\")\n      return\n    if (kind == \"wc_ground_mark\" || kind == \"wc_air_mark\") {\n      require(\"%scripts/offline/tacticalpings.nut\").commandMark(comp.openwt_event__participants,\n        comp.openwt_event__victim, comp.openwt_event__part, kind == \"wc_air_mark\")\n      return\n    }\n"
+        ]
+      ]
+    },
+    "scripts/offline/optionswindow.nut": {
+      "before": "ac603876e412d7580d9d70fd8c653c463120219b028d0a4ad665af6fa5f7cae4",
+      "after": "4c9f89da3f654ca7d133cec3d3d42e12495306a496b88b72797fdabd6d49f6a4",
+      "edits": [
+        [
+          4160,
+          4160,
+          "  onOfflineGaiTab_fire = @() settings.selectGaiTab(this, \"fire\")\n  onOfflineGaiTab_sight = @() settings.selectGaiTab(this, \"sight\")\n  onOfflineGaiFire = @() settings.onGaiFire(this)\n  onOfflineGaiHuman = @() settings.onGaiHuman(this)\n"
+        ]
+      ]
+    },
+    "scripts/offline/settings.nut": {
+      "before": "a9d24f7d537065cbbfdeb341614bf8997093a32befc2985a7943fdf7c4c60b0f",
+      "after": "9bcc8eb2c30ddd57b52c0e518f03fa1dd58120d26530ac60cc455a76442df27a",
+      "edits": [
+        [
+          147,
+          147,
+          "let wopFc = require(\"%scripts/offline/wopfc.nut\")\n"
+        ],
+        [
+          2760,
+          2768,
+          "== true\n    fire = wopFc.make(src?.fire)"
+        ],
+        [
+          3435,
+          3435,
+          "    enemy.fire = wopFc.load(\"enemy\")\n    ally.fire = indep ? wopFc.load(\"ally\") : wopFc.make(enemy.fire)\n"
+        ],
+        [
+          18316,
+          18316,
+          {
+            "source": [
+              "gui/settings-18316.nut.inc"
+            ]
+          }
+        ],
+        [
+          19637,
+          19637,
+          "  refreshWop(handler, side)\n"
+        ],
+        [
+          21458,
+          21458,
+          "fire\", \"sight\", \""
+        ],
+        [
+          23143,
+          23143,
+          "  }\n  foreach (key, _bit in wopFc.switches) {\n    let obj = handler.scene.findObject($\"offline_gai_fc_{key}\")\n    if (checkObj(obj))\n      obj.setValue(side.fire[key] ? 1 : 0)\n  }\n  foreach (key, _b in wopFc.bounds) {\n    let obj = handler.scene.findObject($\"offline_gai_fc_{key}\")\n    if (checkObj(obj))\n      obj.setValue(side.fire[key])\n"
+        ],
+        [
+          27649,
+          27649,
+          {
+            "source": [
+              "gui/settings-27649.nut.inc"
+            ]
+          }
+        ],
+        [
+          28867,
+          28867,
+          "  let fireEnemy = enemy.fire\n  let fireAlly = ally.fire\n  enemy.$rawdelete(\"fire\")\n  ally.$rawdelete(\"fire\")\n"
+        ],
+        [
+          29140,
+          29140,
+          "    if (success) {\n      wopFc.save(\"enemy\", fireEnemy)\n      wopFc.save(\"ally\", fireAlly)\n    }\n"
+        ],
+        [
+          56607,
+          56607,
+          " onGaiFire, onGaiHuman,"
+        ]
+      ]
+    },
+    "scripts/offline/tacticalpings.nut": {
+      "before": "a05267f90973d501072c5996ce9260eadfc020c87156c1639dd3702489924b24",
+      "after": "0a6f2f9bc658c097dad25cba8ce6faf310df8ba31a911c8574344f800d68f028",
+      "edits": [
+        [
+          374,
+          374,
+          ", get_player_unit_name"
+        ],
+        [
+          1442,
+          1442,
+          {
+            "source": [
+              "gui/tacticalpings-1442.nut.inc"
+            ]
+          }
+        ],
+        [
+          1866,
+          1866,
+          "    wcReset()\n"
+        ],
+        [
+          2006,
+          2006,
+          {
+            "source": [
+              "gui/tacticalpings-2006.nut.inc"
+            ]
+          }
+        ],
+        [
+          3109,
+          3109,
+          ", requested = false"
+        ],
+        [
+          3124,
+          3124,
+          "  let automatic = (kind == \"ai\" || (kind == \"squad\" && source != \"squad:player\")) && wcRB()\n  if (automatic && !wcAllow(pos, source, requested))\n    return false\n"
+        ],
+        [
+          3914,
+          3914,
+          "automatic) {\n    wcLastAuto = lastClock\n    wcHistory.append({pos, source, at=lastClock})\n    if (kind != \"squad\" && lastClock-wcLastSound >= 25.0) {\n      wcLastSound = lastClock\n      playPingCue()\n    }\n  }\n  else if ("
+        ],
+        [
+          4411,
+          4411,
+          "    wcHint(\"wc_player_hint\",team,coords)\n  if (!(battle?.freeflight ?? false))\n"
+        ],
+        [
+          5027,
+          5027,
+          "  wcHint(\"wc_player_hint\", get_player_army_for_hud(), coords)\n"
+        ],
+        [
+          5493,
+          5493,
+          "  if (teamPlaced)\n    wcHint(\"wc_contact_hint\",team,coords,target)\n"
+        ],
+        [
+          5741,
+          5741,
+          "  if (squadPlaced && !teamPlaced)\n    wcHint(\"wc_contact_hint\",team,coords,target)\n"
+        ],
+        [
+          5875,
+          5890,
+          {
+            "source": [
+              "gui/tacticalpings-5875.nut.inc"
+            ]
+          }
+        ]
+      ]
+    },
+    "scripts/offline/wopfc.nut": {
+      "before": null,
+      "after": "cf1710531591409ff048555b398d3243dfc730d80c215814279ba949bef88926",
+      "edits": [
+        [
+          0,
+          0,
+          {
+            "source": [
+              "gui/wopfc.nut"
+            ]
+          }
+        ]
+      ]
+    }
+  }
+}

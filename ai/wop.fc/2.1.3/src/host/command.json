@@ -1,0 +1,324 @@
+{
+  "game": {
+    "game/es/aimod_ground_runtime.das": {
+      "before": "6437a373f2d447b240d51f65d873f3583449f8e3b29cfa6b39ea937510a51ce6",
+      "after": "db62b2d9b113aa64b149c1929bcf00372651c2ee9e54df4811fd37ffb30e11fa",
+      "edits": [
+        [
+          970,
+          970,
+          "require MPlayer\nrequire daslib/strings_convert\nrequire %appGame.es.mod_wop_command_policy_common\n"
+        ],
+        [
+          4273,
+          4273,
+          "  gc045Pressure : float = -100.0\n  wcLife : WcLife = WcLife()\n"
+        ],
+        [
+          37276,
+          37276,
+          "  wc046_reset(slot)\n"
+        ],
+        [
+          86647,
+          86647,
+          "; wcSector : float3 = float3(0.0)"
+        ],
+        [
+          86992,
+          86994,
+          "let alongRoute = wcSector!=float3(0.0)\n  if !alongRoute &&"
+        ],
+        [
+          87241,
+          87241,
+          "alongRoute && !"
+        ],
+        [
+          87387,
+          87387,
+          "alongRoute && !"
+        ],
+        [
+          87909,
+          87909,
+          "alongRoute && !"
+        ],
+        [
+          88226,
+          88226,
+          "alongRoute\n    blendedDir = wcSector\n  elif "
+        ],
+        [
+          89824,
+          89824,
+          " || alongRoute"
+        ],
+        [
+          106134,
+          106134,
+          "  wc_dead(eid,evt.killer_eid,victimTeam,now)\n"
+        ],
+        [
+          132639,
+          132639,
+          {
+            "source": [
+              "game/director.das.inc"
+            ]
+          }
+        ],
+        [
+          132888,
+          132888,
+          "    if wc_running && wc_sides[team] != 0\n      continue\n"
+        ],
+        [
+          136095,
+          136095,
+          "  wc_bind(float(get_app().usefulTotalTime),act.curTime)\n  wc_reset_net()\n"
+        ],
+        [
+          143247,
+          143247,
+          "  if wc_epoch != 0u\n    wc_note(now)\n    wc_direct(now,curOwners)\n    wc_dispatch_pings(now,curOwners)\n"
+        ],
+        [
+          146227,
+          146227,
+          {
+            "source": [
+              "game/aimod_ground_runtime-146227.das.inc"
+            ]
+          }
+        ],
+        [
+          148578,
+          148615,
+          "wc046_blocked(slot,eid,attackerEid,eye,targetEye,now"
+        ],
+        [
+          154381,
+          154381,
+          "  wc_watch_shot(evt.offender_eid,evt.pos,now)\n"
+        ],
+        [
+          223045,
+          223045,
+          {
+            "source": [
+              "game/m56.das.inc"
+            ]
+          }
+        ],
+        [
+          229745,
+          229745,
+          {
+            "source": [
+              "game/aimod_ground_runtime-229745.das.inc"
+            ]
+          }
+        ],
+        [
+          231929,
+          231929,
+          "  if wc_epoch != 0u\n    let wcRidge = wc210_crest(unit,ctx,caps,targetEid,navTargetVisible,outRouteThink,outRouteWaypoint)\n    if wcRidge > 0\n      ctx.pidClearCombat = false\n      return wcRidge == 2\n    let wcMove = wc_duel(unit,ctx,caps,targetEid,navTargetVisible,outRouteThink,outRouteWaypoint)\n    if wcMove > 0\n      ctx.pidClearCombat = false\n      return wcMove == 2\n"
+        ],
+        [
+          232189,
+          232189,
+          {
+            "source": [
+              "game/aimod_ground_runtime-232189.das.inc"
+            ]
+          }
+        ],
+        [
+          232943,
+          232975,
+          "var facing = wf_face(ctx,toTgtXZ)\n      let wcAngled = wc_stance(ctx,caps,targetEid,toTgtXZ,facing"
+        ],
+        [
+          233175,
+          233232,
+          "wcAngled ? dot(ctx.myFwd,facing)>0.994 : (discipline ? dot(ctx.myFwd,facing)>0.973 : frontCos>=0.64)"
+        ],
+        [
+          233735,
+          233735,
+          "        if wcAngled\n          wc_stats.stances++\n"
+        ],
+        [
+          249544,
+          249544,
+          {
+            "source": [
+              "game/aimod_ground_runtime-249544.das.inc"
+            ]
+          }
+        ],
+        [
+          302221,
+          302221,
+          {
+            "source": [
+              "game/navigation.das.inc"
+            ]
+          }
+        ],
+        [
+          302703,
+          302703,
+          "  if !spawnGate && extNmb && wc_epoch != 0u\n    var wcVia = ctx.destination\n    if wc_choose_road(unit,ctx,wcVia)\n      if g_udk_via_valid[slot]\n        aimod_clear_via(slot)\n      return wcVia\n"
+        ],
+        [
+          383261,
+          383279,
+          "wcTinyApproach = (wc_commanded(slot,now) && g_aimod_states[slot].wcLife.duty==WC_CAPTURE &&\n    caps.valid[ctx.curGoal] && caps.owner[ctx.curGoal]!=ctx.myEffTeam && caps.radius[ctx.curGoal]<=16.0 &&\n    !caps.insideZone && ctx.remaining>0.8)\n  let mayHoldAtArrival = !wcTinyApproach &&"
+        ],
+        [
+          383510,
+          383510,
+          "!wc_commanded(slot,now) && "
+        ],
+        [
+          383791,
+          383791,
+          "!wc_commanded(slot,now) && "
+        ],
+        [
+          386952,
+          386952,
+          {
+            "source": [
+              "game/survival.das.inc"
+            ]
+          }
+        ],
+        [
+          390134,
+          390136,
+          {
+            "source": [
+              "game/aimod_ground_runtime-390134.das.inc"
+            ]
+          }
+        ],
+        [
+          390487,
+          390487,
+          "wcHasOrder && !"
+        ],
+        [
+          394192,
+          394192,
+          "  if wc_epoch != 0u && !mobilityOk\n    wc_observe(g_aimod_states[slot].wcLife,wc_epoch,now,true)\n"
+        ],
+        [
+          399078,
+          399078,
+          {
+            "source": [
+              "game/aimod_ground_runtime-399078.das.inc"
+            ]
+          }
+        ],
+        [
+          437898,
+          437898,
+          "  if state.role!=AIMOD_ROLE_SPAA && wc046_hidden(slot,unit.eid,targetId,unit,target,float(get_app().usefulTotalTime))\n    set_unit_attack_type(unit,\"dont_aim\")\n    return\n"
+        ],
+        [
+          455750,
+          455787,
+          "(isAir || openwt_ai__antiAir ? rayhit_smoke_occluders(eye,targetEye) : wc046_blocked(slot,eid,otherEid,eye,targetEye,now)"
+        ],
+        [
+          459275,
+          459309,
+          "(openwt_ai__antiAir ? rayhit_smoke_occluders(eye,attEye) : wc046_blocked(slot,eid,openwt_ai__attacker,eye,attEye,now)"
+        ],
+        [
+          465077,
+          465077,
+          "    if wc_epoch!=0u && primaryIsGround && (bestGroundInfoMask & 1)!=0\n      wc_sighting(slot,eid,targetEid,myEffTeam,now,unit__ref.unit,primaryTarget)\n"
+        ],
+        [
+          502870,
+          502870,
+          "  if !openwt_ai__antiAir && fieldSlot>=0 && wc_epoch!=0u\n    let wc046Query = get_unit_by_eid(openwt_ai__target)\n    if wc046Query!=null && wc046Query.isAlive && !wc046Query.isDelayed && wc046_hidden(fieldSlot,eid,openwt_ai__target,unit,wc046Query,float(get_app().usefulTotalTime))\n      return\n"
+        ],
+        [
+          506518,
+          506601,
+          "var wcAlong = float3(0.0)\n        if wc_epoch!=0u && wc_frameAt==act.curTime\n          wcAlong = wc212_heading(slot,myEffTeam,uint(eid),float(get_app().usefulTotalTime),unit__ref.unit)\n        aimod_apply_idle_phase2_preaim(unit__ref.unit, slot, act.dt, myEffTeam, turretScale,wcAlong"
+        ],
+        [
+          507614,
+          507614,
+          {
+            "source": [
+              "game/command-aimod_ground_runtime-507614.das.inc"
+            ]
+          }
+        ],
+        [
+          525991,
+          525991,
+          {
+            "source": [
+              "game/armour.das.inc",
+              "game/duel.das.inc",
+              "game/crest.das.inc",
+              "game/machine-gun.das.inc",
+              "game/team-reports.das.inc"
+            ]
+          }
+        ]
+      ]
+    },
+    "game/es/mod_wop_command_policy_common.das": {
+      "shared": true
+    },
+    "game/es/unit_spawn_and_route.das": {
+      "before": "b0045e7aafada146efe4bdee2ce1017d93f675524ff0fde8c6a6f0ffe6098b82",
+      "after": "9bc58c1c06846aacd96ee03cbfd21e3c03f6b73dad5520dc8331250c08eeda4c",
+      "edits": [
+        [
+          1003,
+          1003,
+          "require %appGame.es.mod_wop_command_policy_common\nrequire Ballistics\nrequire BallisticsProps\nrequire PropsManager\n"
+        ],
+        [
+          251207,
+          251207,
+          {
+            "source": [
+              "game/reserve-spaa.das.inc"
+            ]
+          }
+        ],
+        [
+          254643,
+          254643,
+          "if !wc_aa_drive(unit__ref.unit,unit__missionName,task_speed__ordinary,task_speed__gearing.x,act.curTime)\n          "
+        ]
+      ]
+    }
+  },
+  "gui": {
+    "scripts/offline/battle.nut": {
+      "shared": true
+    },
+    "scripts/offline/chat.nut": {
+      "shared": true
+    },
+    "scripts/offline/combat.nut": {
+      "shared": true
+    },
+    "scripts/offline/tacticalpings.nut": {
+      "shared": true
+    }
+  }
+}

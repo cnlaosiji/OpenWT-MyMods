@@ -1,0 +1,67 @@
+"""Local, pinned GroundCrew 2.1.3 session adapter. The client never imports Python from either ZIP."""
+from hashlib import sha256
+
+DATA = None  # filled by the existing trusted pairing tool
+FIRE = @@FIRE@@  # pinned 1.3.1 projection
+COMMAND = @@COMMAND@@  # independent Ground RB projection
+SCOUT = @@SCOUT@@  # one optional, exactly verified earlier GUI projection
+OWNER = 'wop.fc'
+
+def sha(raw):
+    return sha256(raw).hexdigest() if raw is not None else None
+
+def selection(doc):
+    values=doc.get("modSettings",{}).get(OWNER,{}).get("values",{})
+    if type(values) is not dict or set(values)-{'fireControl','command'}:
+        raise ValueError('陆战 AI 选项版本不匹配。')
+    fire=values.get('fireControl', True)
+    command=values.get('command', True)
+    if type(fire) is not bool or type(command) is not bool:
+        raise ValueError('陆战 AI 选项必须为开关。')
+    return fire,command
+
+def project(raw,row,name):
+    if sha(raw)!=row['before']:
+        raise ValueError('原始脚本已变化或冲突 '+name)
+    raw=raw or b''
+    pieces=[]
+    pos=0
+    for start,end,repl in row['edits']:
+        if not pos<=start<=end<=len(raw):
+            raise ValueError('适配位置无效')
+        pieces.extend((raw[pos:start],repl.encode('utf8')))
+        pos=end
+    pieces.append(raw[pos:])
+    result=b''.join(pieces)
+    if sha(result)!=row['after']:
+        raise ValueError('合成结果指纹不匹配 '+name)
+    return result
+
+def apply_pair(table,doc,group):
+    if OWNER not in doc.get("loaded",[]):
+        return
+    if group not in ('game','gui'):
+        raise ValueError('未知会话类型。')
+    rows=[r for r in doc.get('report',[]) if r.get('id')==OWNER]
+    policy=DATA['policy']
+    key=policy['path']
+    if (len(rows)!=1 or rows[0].get('version')!=DATA['version'] or rows[0].get('error')
+        or doc.get('ecsScripts',{}).get(key,{}).get('owner')!=OWNER):
+        raise ValueError('地勤站陆战 AI 与适配器不配套，请修复或停用 wop.fc。')
+    if group=='game' and sha(table.get(key.encode()))!=policy['sha256']:
+        raise ValueError('火控策略指纹不匹配。')
+    fire,command=selection(doc)
+    if command and 'wop.command' in doc['loaded']:
+        raise ValueError('请先撤回独立开发版 wop.command，再启用 2.1.3 指挥。')
+    if not fire and not command:
+        return
+    chosen=DATA if fire and command else FIRE if fire else COMMAND
+    changes={}
+    for name,row in chosen[group].items():
+        member=name.encode('utf8')
+        raw=table.get(member)
+        if (command and group=='gui' and name=='scripts/offline/combat.nut'
+            and sha(raw)==SCOUT['before']):
+            row=SCOUT
+        changes[member]=project(raw,row,name)
+    table.update(changes)

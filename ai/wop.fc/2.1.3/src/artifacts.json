@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "id": "wop.fc",
+  "version": "2.1.3",
+  "buildId": "2.63.0.32-9501ac2dfa2269b3",
+  "mod": "wop.fc.zip",
+  "adapter": "wop.fc.adapter.zip"
+}

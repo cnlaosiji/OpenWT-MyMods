@@ -1,0 +1,27 @@
+{
+  "backend/task_actor_roster.py": {
+    "before": "b9d079e59752c10e8d2f8d0754f5cbb53d588a2f3bef5c0cab5b03f42edd2967",
+    "after": "f08eff1a1b8804887261de7a55c353de0e4e9ceb94e2750df4ba2f109a57d223",
+    "edits": [
+      [
+        1275,
+        1275,
+        {
+          "source": [
+            "backend/opening.py.inc"
+          ]
+        }
+      ],
+      [
+        5674,
+        5674,
+        "        wave = _wc_openings(match, mod_loader.ACTIVE_POLICY, draw, openings, members) if draw is not None else None\n"
+      ],
+      [
+        5856,
+        5929,
+        "                opening = wave[index] if wave is not None else draw.choose(openings, lambda n: openings[n][1])"
+      ]
+    ]
+  }
+}

@@ -1,18 +1,36 @@
 # 松山猫的 OpenWT Mod 合集
 
-松山猫个人维护的社区模组，非官方。一个仓库可以收录多个独立更新的 Mod。
+## 陆战 AI 2.1.3 · 最新公测
 
-**订阅地址**　https://github.com/cnlaosiji/OpenWT-MyMods
+普通陆历里，AI 会分路抢点，沿途支援队友，提前瞄向可能出现敌人的方向。你可以分别开关「火控调优」和「陆历指挥与近战」。
 
-在地勤站的「更新中心 → 作者仓库」粘贴上面的地址，点「订阅并读取」。[查看最新发行版](https://github.com/cnlaosiji/OpenWT-MyMods/releases/latest)
+**安装顺序为地勤站 0.7.6 → 综合补丁 0.1.8 → 陆战 AI 2.1.3。** 适用 OpenWT 1.0.2，构建号 `2.63.0.32-9501ac2dfa2269b3`。
 
-## 松山猫 · 陆战 AI 火控调优
+[下载公测版](https://github.com/cnlaosiji/OpenWT-MyMods/releases/tag/mods-0003) · [松山猫的 B 站主页](https://space.bilibili.com/45818767) · [查看源码和构建说明](ai/wop.fc/2.1.3/)
 
-适用 OpenWT 1.0.2，构建 2.63.0.32-9501ac2dfa2269b3。当前版本 1.3.1，技术 ID 为 wop.fc。调整陆战 AI 的观察、遮挡判断与行进间射击。
+### 怎么安装
 
-地勤站 0.6.4 的「下载 Mod」会把需要的文件一起下载到同一个文件夹。手动下载时请保留同版的 wop.fc.zip 和 wop.fc.adapter.zip，避免把适配文件作为第二个常规模组安装。下载完成后仍需按[版本对应的源代码及配套工具说明](https://github.com/cnlaosiji/OpenWT-GroundCrew-Updates/tree/8ce4f77a88de72b1da4b708bcbeaf4bd06864a03/ai)处理。作者目录不授予自动安装或签名补丁权限。
+1. 退出游戏，打开 [OpenWT 地勤站 0.7.6](https://github.com/cnlaosiji/OpenWT-GroundCrew/releases/tag/v0.7.6)。
+2. 在「更新中心 → 游戏版本补丁」安装 [综合补丁 0.1.8](https://github.com/cnlaosiji/OpenWT-GroundCrew-Updates/releases/tag/groundcrew.fixes.v1_0_2-p2-v0.1.8)。仅安装内置基础补丁 0.1.1 不够。
+3. 在「更新中心 → 社区精选」找到松山猫的陆战 AI 2.1.3，点「安装测试版」或「升级到测试版」。地勤站会自动下载、校验和安装。也可以在「作者仓库」粘贴下方地址读取目录。
 
-[松山猫的 B 站主页](https://space.bilibili.com/45818767)　此链接由作者自行提供，与启动器无关，请仔细甄别。
+```text
+https://github.com/cnlaosiji/OpenWT-MyMods
+```
+
+手动下载时，请把同一发行页的 [主包](https://github.com/cnlaosiji/OpenWT-MyMods/releases/download/mods-0003/wop.fc.zip) 和 [适配包](https://github.com/cnlaosiji/OpenWT-MyMods/releases/download/mods-0003/wop.fc.adapter.zip) 放在同一目录，保留原文件名。把文件夹拖到地勤站窗口，核对版本后点击「安装」。请勿混用不同版本。
+
+### 公测说明
+
+本次公测沿用已核验的 2.1.3 原包。你在主包 `mod.json` 中看到的“本机内测”是制作时的历史标注。两个 ZIP 的内容和校验值都没有改动。2.1.3 移除了 2.1.2 新增的侦察监听，保留普通标点、队友支援、指挥和火控。载入闪退是否解决还需要更多对局验证。
+
+[反馈问题](https://github.com/cnlaosiji/OpenWT-GroundCrew/issues/new/choose)时，请写明地勤站、综合补丁和 AI 版本，附上地图、所用载具、两个开关的状态和问题出现的步骤。发送截图或日志前请先检查并遮住个人信息。
+
+### 旧版下载
+
+[陆战 AI 火控调优 1.3.1（mods-0002）](https://github.com/cnlaosiji/OpenWT-MyMods/releases/tag/mods-0002) · [旧版主包](https://github.com/cnlaosiji/OpenWT-MyMods/releases/download/mods-0002/wop.fc.zip) · [旧版适配包](https://github.com/cnlaosiji/OpenWT-MyMods/releases/download/mods-0002/wop.fc.adapter.zip) · [旧版源码及配套说明](https://github.com/cnlaosiji/OpenWT-GroundCrew-Updates/tree/8ce4f77a88de72b1da4b708bcbeaf4bd06864a03/ai)
+
+本合集由松山猫独立维护，属于社区项目，不含游戏本体。作者目录用于展示和下载，安装由地勤站另行校验。
 
 ## 作者发布规范
 

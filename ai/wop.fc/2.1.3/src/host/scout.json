@@ -1,0 +1,11 @@
+{
+  "before": "9f874324c9cbf3e4a793bab908746fc8d72c455c8a9f9784a96657783236484c",
+  "after": "b4a0dccda7468a40479d0c4982938359a0cb6acc3ccd0dbe7f3f188e32790bf6",
+  "edits": [
+    [
+      89543,
+      89543,
+      "    if (kind == \"wc_air_request\" || kind == \"wc_player_hint\" || kind == \"wc_contact_hint\")\n      return\n    if (kind == \"wc_ground_mark\" || kind == \"wc_air_mark\") {\n      require(\"%scripts/offline/tacticalpings.nut\").commandMark(comp.openwt_event__participants,\n        comp.openwt_event__victim, comp.openwt_event__part, kind == \"wc_air_mark\")\n      return\n    }\n"
+    ]
+  ]
+}

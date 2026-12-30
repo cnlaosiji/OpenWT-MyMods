@@ -4,17 +4,18 @@
     {
       "zip": "packages/wop.fc.zip",
       "adapter": "packages/wop.fc.adapter.zip",
-      "name": "松山猫 · 陆战 AI 火控调优",
       "author": "松山猫",
-      "buildId": "2.63.0.32-9501ac2dfa2269b3",
-      "description": "适用于 OpenWT 1.0.2。调整陆战 AI 的观察、遮挡判断和行进间射击。主包和同版火控适配包须配套，单独导入主包不能完整启用。",
+      "authorUrl": "https://space.bilibili.com/45818767",
+      "name": "松山猫 · 陆战 AI 2.1.3（公测）",
+      "description": "最新公测版，请先更新至地勤站 0.7.6，并安装综合补丁 0.1.8，再安装本模组。适用于 OpenWT 1.0.2。可分别开启火控调优和陆历指挥与近战。普通陆历中，AI 会分路抢点、沿途支援并提前瞄向可能来敌的方向。主包和适配包须配套使用。",
       "tags": [
         "陆战",
         "AI",
-        "火控"
+        "火控",
+        "公测"
       ],
-      "mirrors": [],
-      "authorUrl": "https://space.bilibili.com/45818767"
+      "buildId": "2.63.0.32-9501ac2dfa2269b3",
+      "mirrors": []
     }
   ]
 }
